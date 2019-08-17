@@ -1,5 +1,7 @@
 # My first dashboard
 
+![Dashboard example](https://i.postimg.cc/k4pqWBnF/dashboard.png)
+
 ## Configuration
 
 In order to create a dashboard, you need only to write a configuration file. You don't have to write any code in order to display a dashboard.
@@ -146,9 +148,9 @@ After setting your credentials, you can add a Jenkins view component. The compon
 
 The plugin has 2 views:
 | View name | Description | Rendered example |
-|---|---|
-| view | This is used to render a Jenkins 'view' | *todo* |
-| job | This is used to render a Jenkins 'job' | *todo* |
+|---|---|---|
+| view | This is used to render a Jenkins 'view' | ![Jenkins view example](https://i.postimg.cc/SxdsJQzV/jenkins-view.png) |
+| job | This is used to render a Jenkins 'job' | ![Jenkins job example](https://i.postimg.cc/QN7dcJTF/jenkins-job.png) |
 
 As you can saw on the screenshots, the plugins handles well the multi-pipeline job :) 
 
