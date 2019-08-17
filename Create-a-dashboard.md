@@ -147,6 +147,7 @@ After setting your credentials, you can add a Jenkins view component. The compon
 ```
 
 The plugin has 2 views:
+
 | View name | Description | Rendered example |
 |---|---|---|
 | view | This is used to render a Jenkins 'view' | ![Jenkins view example](https://i.postimg.cc/SxdsJQzV/jenkins-view.png) |
