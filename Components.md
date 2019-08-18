@@ -8,9 +8,24 @@ The `iframe` plugin allows you to put some iframes on your dashboard. It doesn't
 |---|---|---|
 | url | The url of the desired page | `url: https://www.google.fr` |
 | src | The content of your iframe | `src: '<script src="https://widgets.coingecko.com/coingecko-coin-ticker-widget.js"></script><coingecko-coin-ticker-widget currency="usd" coin-id="bitcoin"></coingecko-coin-ticker-widget>'` |
-| proxy | Indicates if the iframe should be proxyfied. Optional | `proxy: true`
-| basic-auth-user | The user for a basic authentication. Only works when the proxy is enabled. Optional | `basic-auth-user: admin` |
-| basic-auth-password | The password related to the user for the basic authentication. Only works when the proxy is enabled. Optional | `basic-auth-password: @dmin` 
+| proxy | Indicates if the iframe should be proxyfied. **Optional** | `proxy: true`
+| basic-auth-user | The user for a basic authentication. Only works when the proxy is enabled. **Optional** | `basic-auth-user: admin` |
+| basic-auth-password | The password related to the user for the basic authentication. Only works when the proxy is enabled. **Optional** | `basic-auth-password: @dmin` 
+
+Example:
+
+```
+ - type: iframe
+        title: 'Google inside an iframe, pretty cool no?'
+        width: 2
+        height: 1
+        column: 1
+        row: 2
+        data:
+          url: 'https://www.google.fr'
+          proxy: true
+```
+
 
 ## Jenkins
 
@@ -27,24 +42,11 @@ externalconfig:
 
 | Property name | Description | Required |
 |---|---|---|
-| baseUrl | The base url of your jenkins instance | Required |
-| user | The user used to access to your jenkins instance. Must be a valid user. | Required |
-| password | The user's password used to access to your jenkins instance. Must be valid | Required |
+| baseUrl | The base url of your jenkins instance | **Required** |
+| user | The user used to access to your jenkins instance. Must be a valid user. | **Required** |
+| password | The user's password used to access to your jenkins instance. Must be valid | **Required** |
 
-After setting your credentials, you can add a Jenkins view component. The component description should be like this:
-```
-      - type: jenkins
-        view: view
-        title: Jenkins Testouze view
-        width: 1
-        height: 2
-        column: 0
-        row: 1
-        data:
-          name: testouze
-```
-
-The plugin has 2 views:
+The plugin has 2 views. You need to choose the one you want to render:
 
 | View name | Description | Rendered example |
 |---|---|---|
@@ -53,10 +55,22 @@ The plugin has 2 views:
 
 As you can saw on the screenshots, the plugins handles well the multi-pipeline job :) 
 
-In order to retrieve the right Jenkins resource, you need to name the object you desire. You must do it using the data property named `name`: 
-```
-        data:
-          name: testouze
-```
+The plugins has the following data variables:
 
-The above exemple will retrieve the view/job name `testouze` on Jenkins and will render it on your dashboard.
+| Property name | Description | Required |
+|---|---|---|
+| name | The name of the jenkins resource (job or view). Jenkins is case sensitive, so be careful! | **Required** |
+
+Example:
+
+```
+      - type: jenkins
+        view: view
+        title: Jenkins Godasher view
+        width: 1
+        height: 2
+        column: 0
+        row: 1
+        data:
+          name: godasher-view
+```
