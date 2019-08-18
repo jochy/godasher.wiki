@@ -113,6 +113,9 @@ The `iframe` plugin allows you to put some iframes on your dashboard. It doesn't
 |---|---|---|
 | url | The url of the desired page | `url: https://www.google.fr` |
 | src | The content of your iframe | `src: '<script src="https://widgets.coingecko.com/coingecko-coin-ticker-widget.js"></script><coingecko-coin-ticker-widget currency="usd" coin-id="bitcoin"></coingecko-coin-ticker-widget>'` |
+| proxy | Indicates if the iframe should be proxyfied. Optional | `proxy: true`
+| basic-auth-user | The user for a basic authentication. Only works when the proxy is enabled. Optional | `basic-auth-user: admin` |
+| basic-auth-password | The password related to the user for the basic authentication. Only works when the proxy is enabled. Optional | `basic-auth-password: @dmin` 
 
 ### Jenkins
 
