@@ -12,8 +12,6 @@ The `iframe` plugin allows you to put some iframes on your dashboard. It doesn't
 | proxy-hostname | Indicates the public hostname of this server which will be used to construct the iframe pointing to the proxy. **Optional but required for proxy iframe** | `proxy-hostname: localhost`
 | proxy-protocol | Indicates the public protocol used to contact this server. **Optional but required for proxy iframe** | `proxy-protocol: http`
 | base | Indicates the base of the url proxified. **Optional but required for proxy iframe** | `base: https://demo.com/demo`
-| basic-auth-user | The user for a basic authentication. Only works when the proxy is enabled. **Optional** | `basic-auth-user: admin` |
-| basic-auth-password | The password related to the user for the basic authentication. Only works when the proxy is enabled. **Optional** | `basic-auth-password: @dmin` 
 
 
 Example:
