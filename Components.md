@@ -8,9 +8,13 @@ The `iframe` plugin allows you to put some iframes on your dashboard. It doesn't
 |---|---|---|
 | url | The url of the desired page | `url: https://www.google.fr` |
 | src | The content of your iframe | `src: '<script src="https://widgets.coingecko.com/coingecko-coin-ticker-widget.js"></script><coingecko-coin-ticker-widget currency="usd" coin-id="bitcoin"></coingecko-coin-ticker-widget>'` |
-| proxy | Indicates if the iframe should be proxyfied. **Optional** | `proxy: true`
+| proxy-port | If the iframe must be proxified (when the target website doesn't want to be in an iframe) a proxy must be created. With that parameter, you tell on which port the proxy will listen. **Optional but required for proxy iframe** | `proxy-port: 8888`
+| proxy-hostname | Indicates the public hostname of this server which will be used to construct the iframe pointing to the proxy. **Optional but required for proxy iframe** | `proxy-hostname: localhost`
+| proxy-protocol | Indicates the public protocol used to contact this server. **Optional but required for proxy iframe** | `proxy-protocol: http`
+| base | Indicates the base of the url proxified. **Optional but required for proxy iframe** | `base: https://demo.com/demo`
 | basic-auth-user | The user for a basic authentication. Only works when the proxy is enabled. **Optional** | `basic-auth-user: admin` |
 | basic-auth-password | The password related to the user for the basic authentication. Only works when the proxy is enabled. **Optional** | `basic-auth-password: @dmin` 
+
 
 Example:
 
@@ -23,7 +27,6 @@ Example:
         row: 2
         data:
           url: 'https://www.google.fr'
-          proxy: true
 ```
 
 
