@@ -12,7 +12,7 @@ The `iframe` plugin allows you to put some iframes on your dashboard. It doesn't
 | proxy-hostname | Indicates the public hostname of this server which will be used to construct the iframe pointing to the proxy. **Optional but required for proxy iframe** | `proxy-hostname: localhost`
 | proxy-protocol | Indicates the public protocol used to contact this server. **Optional but required for proxy iframe** | `proxy-protocol: http`
 | base | Indicates the base of the url proxified. **Optional but required for proxy iframe** | `base: https://demo.com/demo`
-
+| insecure | Indicates that the proxy doesn't have to check the certificate **Optional** | `insecure: true`
 
 Example:
 
