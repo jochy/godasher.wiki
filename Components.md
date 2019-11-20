@@ -75,3 +75,42 @@ Example:
         data:
           name: godasher-view
 ```
+
+## Health Check
+
+The `health` plugins allows you to monitor the health of an application. This will display a simple component with a color and a texte according to the health of your application. It doesn't require any `externalconfiguration`. However, it expects some data, which can be either:
+
+| Property name | Description | Example |
+|---|---|---|
+| url | The url of your application health check | `url: https://my-spring-boot-app.com/actuator/health` |
+| format | The format of your health check response. **Currently, only json is supported** | `format: json` |
+| path | The path where the health indicator is stored | `path: $.status`
+| size | The size of the message displayed in the component | `size: 30px`
+| *Key-value* | The text retrieved by the `path`, associated with a color. The value nil will be used when the program couldn't retrieve the health value | ```
+UP: green
+WARN: orange
+DOWN: red
+nil: gray
+```
+
+Example:
+
+```
+      - type: health
+        title: 'Inte01 health check'
+        width: 1
+        height: 1
+        column: 0
+        row: 0
+        data:
+          url: 'https://toto/internal/actuator/health'
+          format: json
+          path: $.status
+          size: 30px
+          UP: green
+          WARN: orange
+          DOWN: red
+          OUT_OF_SERVICE: brown
+          STARTING: '#fce303'
+          nil: gray
+```
