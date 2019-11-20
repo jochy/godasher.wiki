@@ -86,6 +86,7 @@ The `health` plugins allows you to monitor the health of an application. This wi
 | format | The format of your health check response. **Currently, only json is supported** | `format: json` |
 | path | The path where the health indicator is stored | `path: $.status`
 | size | The size of the message displayed in the component | `size: 30px`
+| insecure | Ignore any SSL error if true | `insecure: true`
 | refreshIntervalInSeconds | The amount of time in seconds to wait before each health check. The system uses a cache to avoid multiple calls. | `refreshIntervalInSeconds: 60`
 | *Key-value* | The text retrieved by the `path`, associated with a color. The value nil will be used when the program couldn't retrieve the health value | `UP: green` <br/>`WARN: orange`<br/>`DOWN: red`<br/>`nil: gray`
 
@@ -104,6 +105,7 @@ Example:
           path: $.status
           refreshIntervalInSeconds: 60
           size: 30px
+          insecure: true
           UP: green
           WARN: orange
           DOWN: red
