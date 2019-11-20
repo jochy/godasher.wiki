@@ -86,24 +86,19 @@ The `health` plugins allows you to monitor the health of an application. This wi
 | format | The format of your health check response. **Currently, only json is supported** | `format: json` |
 | path | The path where the health indicator is stored | `path: $.status`
 | size | The size of the message displayed in the component | `size: 30px`
-| *Key-value* | The text retrieved by the `path`, associated with a color. The value nil will be used when the program couldn't retrieve the health value | ```
-UP: green
-WARN: orange
-DOWN: red
-nil: gray
-```
+| *Key-value* | The text retrieved by the `path`, associated with a color. The value nil will be used when the program couldn't retrieve the health value | `UP: green` <br/>`WARN: orange`<br/>`DOWN: red`<br/>`nil: gray`
 
 Example:
 
 ```
       - type: health
-        title: 'Inte01 health check'
+        title: 'MyApp Health check'
         width: 1
         height: 1
         column: 0
         row: 0
         data:
-          url: 'https://toto/internal/actuator/health'
+          url: 'https://my-app.com/actuator/health'
           format: json
           path: $.status
           size: 30px
